@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan SMP Muhammadiyah 14</title>
+    <style>
+        :root {
+            --primary-color: #0b6623; /* Hijau Muhammadiyah */
+            --secondary-color: #f4b400; /* Kuning aksen */
+            --dark-color: #333;
+            --light-color: #f4f6f8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Kop Sekolah */
+        header {
+            background-color: white;
+            color: var(--dark-color);
+            text-align: center;
+            padding: 2rem 1rem 1.5rem 1rem;
+            border-bottom: 5px solid var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .logo-sekolah {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%; 
+            border: 2px solid #eee;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header-text h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .header-text h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 0.2rem;
+            color: #555;
+        }
+
+        .alamat-sekolah {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.4rem;
+            line-height: 1.4;
+            border-top: 1px solid #eee;
+            padding-top: 0.4rem;
+        }
+
+        /* Navigasi Menu Tab */
+        nav {
+            background-color: var(--primary-color);
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 700px;
+            margin: 2.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Konten Halaman (Page) */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        /* Kartu Standar */
+        .card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        /* Desain Halaman Sambutan */
+        .sambutan-container {
+            text-align: justify;
+        }
+
+        .kepsek-profile {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .foto-kepsek {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%; 
+            border: 3px solid var(--primary-color);
+            background-color: #ddd;
+            margin-bottom: 0.5rem;
+        }
+
+        .nama-kepsek {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        /* Area Tanda Tangan */
+        .ttd-container {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: center;
+        }
+
+        .ttd-wrapper {
+            width: 250px;
+        }
+
+        .ttd-image {
+            width: 150px;
+            height: auto;
+            margin: 0.2rem 0;
+        }
+
+        /* Timer / Countdown Style */
+        .timer-banner {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .timer-countdown {
+            font-size: 1.5rem;
+            color: #d9534f;
+            display: block;
+            margin-top: 0.5rem;
+            font-family: monospace;
+        }
+
+        /* Form Login Kelulusan */
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .card .sub-title {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.9rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            background-color: #084d1a;
+        }
+
+        .btn-submit:disabled {
+            background-color: #cccccc;
+            color: #666666;
+            cursor: not-allowed;
+        }
+
+        /* Hasil SKL */
+        #result {
+            margin-top: 2rem;
+            padding: 2rem;
+            border-radius: 8px;
+            display: none;
+            background-color: #ffffff;
+            color: #155724;
+            border: 2px solid #28a745;
+            box-shadow: 0 4px 20px rgba(40, 167, 69, 0.15);
+        }
+
+        .profile-section {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+        }
+
+        .student-photo-container {
+            width: 110px;
+            height: 110px;
+            border: 3px solid var(--primary-color);
+            border-radius: 50%; 
+            overflow: hidden;
+            background-color: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .student-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .student-details {
+            flex-grow: 1;
+        }
+
+        .result-item p:first-child {
+            font-size: 0.8rem;
+            color: #4a5568;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .result-item p:last-child {
+            font-size: 1.05rem;
+            color: #1a202c;
+        }
+
+        .status-badge {
+            display: block;
+            padding: 0.6rem;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+            text-transform: uppercase;
+            text-align: center;
+            background-color: #28a745;
+            color: white;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #dc3545; /* Warna merah identik dokumen PDF */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            margin-top: 1rem;
+            text-decoration: none;
+        }
+
+        .btn-download:hover {
+            background-color: #bd2130;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 4rem;
+            border-top: 1px solid #ddd;
+            background-color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .header-container { flex-direction: column; text-align: center; gap: 0.5rem; }
+            .header-text { text-align: center; }
+            .profile-section { flex-direction: column; text-align: center; }
+            .student-photo-container { margin: 0 auto; }
+            .ttd-container { align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Kop Resmi -->
+    <header>
+        <div class="header-container">
+            <img class="logo-sekolah" src="logo.png" alt="Logo Muhammadiyah" onerror="this.src='https://via.placeholder.com/90?text=LOGO'">
+            <div class="header-text">
+                <h1>SMP Muhammadiyah 14</h1>
+                <h2>Pengumuman Kelulusan Tahun Ajaran 2025/2026</h2>
+                <p class="alamat-sekolah">Jl. H. Murtadho No. 2A RT 007/012 Kel. Tugu Utara Kec. Koja Jakarta Utara</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Navigasi Tab -->
+    <nav>
+        <ul class="nav-links">
+            <li><a id="tab-sambutan" class="active" onclick="bukaHalaman('sambutan')">Sambutan Kepala Sekolah</a></li>
+            <li><a id="tab-portal" onclick="bukaHalaman('portal')">Portal Kelulusan</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <!-- PAGE 1: SAMBUTAN KEPALA SEKOLAH -->
+        <div id="page-sambutan" class="page card sambutan-container active-page">
+            <h2 style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem;">Sambutan Kepala Sekolah</h2>
+            
+            <div class="kepsek-profile">
+                <img class="foto-kepsek" src="foto_kepsek.jpg" alt="Foto Kepala Sekolah" onerror="this.src='https://via.placeholder.com/130?text=Kepsek'">
+                <p class="nama-kepsek">Drs. H. Nuswantoro, M.Pd.</p>
+            </div>
+
+            <p><em>Assalamu’alaikum Warahmatullahi Wabarakatuh,</em></p><br>
+            <p>Puji syukur kehadirat Allah SWT atas segala rahmat dan hidayah-Nya sehingga kita dapat melangkah sampai pada tahapan akhir Tahun Pelajaran 2025/2026 ini. Shalawat serta salam senantiasa tercurah kepada junjungan kita, Nabi Muhammad SAW.</p><br>
+            <p>Kepada anak-anakku siswa-siswi kelas IX SMP Muhammadiyah 14 yang bapak/ibu banggakan, hari ini adalah momentum bersejarah bagi perjalanan akademik kalian. Perjuangan, ketekunan, dan doa yang telah kalian tanam selama tiga tahun kini tiba pada petikan hasilnya.</p><br>
+            <p>Apapun hasil yang tercantum di portal kelulusan ini, jadikanlah ia sebagai gerbang awal untuk melangkah ke jenjang yang lebih tinggi dengan tetap memegang teguh nilai-nilai keislaman, akhlak mulia, dan semangat berkemajuan khas Muhammadiyah. Selamat berjuang di tingkat berikutnya, bawalah nama baik almamater di manapun kalian berada.</p><br>
+            <p><em>Nashrun Minallahi Wa Fathun Qarib,<br>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+
+            <!-- Bagian Tanda Tangan Kepala Sekolah -->
+            <div class="ttd-container">
+                <div class="ttd-wrapper">
+                    <p>Koja, 2 Juni 2026</p>
+                    <p>Kepala Sekolah,</p>
+                    <img class="ttd-image" src="ttd_kepsek.png" alt="(Tanda Tangan Resmi)" onerror="this.src='https://via.placeholder.com/150x70/ffffff/666666?text=TTD+Kepsek'">
+                    <p style="text-decoration: underline; font-weight: bold; margin-top: 5px;">Drs. H. Nuswantoro, M.Pd.</p>
+                    <p>NIP. -------------------------</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- PAGE 2: PORTAL LOGIN KELULUSAN -->
+        <div id="page-portal" class="page">
+            
+            <!-- Banner Waktu Akses -->
+            <div id="timerBanner" class="timer-banner">
+                Portal kelulusan belum dibuka. Akses akan dibuka pada 2 Juni 2026 pukul 10.30 WIB.
+                <span id="countdown" class="timer-countdown">00j : 00m : 00d</span>
+            </div>
+
+            <div class="card">
+                <h2>Portal Kelulusan</h2>
+                <p class="sub-title">Masukan Nama Lengkap dan NISN secara benar untuk melihat hasil.</p>
+                
+                <div class="form-group">
+                    <label for="studentName">NAMA LENGKAP SISWA</label>
+                    <input type="text" id="studentName" placeholder="Contoh: AHMAD FADIL" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentNisn">NISN (NOMOR INDUK SISWA NASIONAL)</label>
+                    <input type="text" id="studentNisn" placeholder="Contoh: 0105827314" autocomplete="off">
+                </div>
+
+                <button id="btnSubmitPortal" class="btn-submit" onclick="prosesLogin()">Masuk & Cek Hasil</button>
+            </div>
+
+            <!-- Tempat Menampilkan Hasil SKL / Berhasil Login -->
+            <div id="result">
+                <h3 style="margin-bottom: 1.5rem; border-bottom: 2px solid #28a745; padding-bottom: 0.5rem; text-transform: uppercase; font-size: 1.1rem; color: #0b6623; text-align: center;">
+                    Surat Keterangan Lulus Sementara
+                </h3>
+                
+                <div class="profile-section">
+                    <div class="student-photo-container">
+                        <img id="resFoto" class="student-photo" src="" alt="Foto Siswa" onerror="this.src='https://via.placeholder.com/110?text=Tanpa+Foto'">
+                    </div>
+                    <div class="student-details">
+                        <div class="result-item">
+                            <p>Nama Lengkap</p>
+                            <p><strong><span id="resNama" style="font-size: 1.1rem;">-</span></strong></p>
+                        </div>
+                        <div class="result-item" style="margin-top: 10px;">
+                            <p>NISN</p>
+                            <p><strong><span id="resNomor">-</span></strong></p>
+                        </div>
+                        <div class="result-item" style="margin-top: 10px;">
+                            <p>Asal Sekolah</p>
+                            <p>SMP Muhammadiyah 14</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="font-size: 0.95rem; color: #333; line-height: 1.5;">
+                    Berdasarkan hasil keputusan rapat pleno dewan guru yang dilaksanakan di <strong>Koja</strong> pada tanggal <strong>2 Juni 2026</strong>, siswa tersebut di atas dinyatakan:
+                </p>
+                
+                <div id="resStatus" class="status-badge">LULUS</div>
+                
+                <!-- Tombol Unduh mengarah langsung ke File PDF Ber-TTD Kepala Sekolah -->
+                <a id="btnDownloadPdf" class="btn-download" href="#" download>
+                    📄 Unduh SKL Asli Ber-TTD (.PDF)
+                </a>
+
+                <p id="noteLulus" style="margin-top: 1.5rem; font-size: 0.85rem; font-style: italic; text-align: center; border-top: 1px dashed #ced4da; padding-top: 1rem; color: #555;">
+                    *Pastikan Anda mengunduh berkas PDF resmi ber-tanda tangan di atas sebagai bukti administrasi sah.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SMP Muhammadiyah 14. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px; color: #999;">Maju Bersama, Unggul dalam Prestasi, Anggun dalam Moral.</p>
+    </footer>
+
+    <script>
+        // Target Waktu Buka Akses: 2 Juni 2026 pukul 10:30 WIB
+        const waktuBukaAkses = new Date("June 2, 2026 10:30:00").getTime();
+        let aksesTerbuka = false;
+
+        function updateTimer() {
+            const sekarang = new Date().getTime();
+            const selisih = waktuBukaAkses - window.performance.timing.navigationStart > 0 ? waktuBukaAkses - sekarang : 0;
+
+            const banner = document.getElementById("timerBanner");
+            const btnSubmit = document.getElementById("btnSubmitPortal");
+
+            if (sekarang >= waktuBukaAkses) {
+                banner.style.display = "none";
+                btnSubmit.disabled = false;
+                aksesTerbuka = true;
+            } else {
+                banner.style.display = "block";
+                btnSubmit.disabled = true;
+                aksesTerbuka = false;
+
+                const jam = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const menit = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
+                const detik = Math.floor((selisih % (1000 * 60)) / 1000);
+
+                document.getElementById("countdown").innerText = 
+                    (jam < 10 ? "0" + jam : jam) + "j : " + 
+                    (menit < 10 ? "0" + menit : menit) + "m : " + 
+                    (detik < 10 ? "0" + detik : detik) + "d";
+            }
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer(); 
+
+        function bukaHalaman(namaHalaman) {
+            document.getElementById('page-sambutan').classList.remove('active-page');
+            document.getElementById('page-portal').classList.remove('active-page');
+            
+            document.getElementById('tab-sambutan').classList.remove('active');
+            document.getElementById('tab-portal').classList.remove('active');
+
+            document.getElementById('page-' + namaHalaman).classList.add('active-page');
+            document.getElementById('tab-' + namaHalaman).classList.add('active');
+        }
+
+        // Database Siswa Resmi
+        const databaseSiswa = {
+            "0105827314": { nama: "AHMAD FADIL", status: "LULUS" },
+            "0106775449": { nama: "AJRIL NUR MUSTOFA", status: "LULUS" },
+            "0095508788": { nama: "ALFIN JERICO PRANANTA", status: "LULUS" },
+            "0107328252": { nama: "CINTA APRILLIA HERAWATI", status: "LULUS" },
+            "0107799969": { nama: "FAISAL ABI YASIN", status: "LULUS" },
+            "0092736738": { nama: "FASYA JIHADI RACHIM", status: "LULUS" },
+            "0105387557": { nama: "FATONAH", status: "LULUS" },
+            "0093064555": { nama: "FIRDA INTAN SULIANA", status: "LULUS" },
+            "0108398826": { nama: "HASAN MUSTOFA A'ZHOMI", status: "LULUS" },
+            "0107524520": { nama: "MICHEL YUANA EKA PRASANTI", status: "LULUS" },
+            "0102037749": { nama: "MOCHAMMAD HAFIDZ ALFARIDZI", status: "LULUS" },
+            "0059770410": { nama: "MUHAMAD FADYL BAHTA", status: "LULUS" },
+            "0078200465": { nama: "MUHAMAD RIFKY FADILA", status: "LULUS" },
+            "3101869096": { nama: "MUHAMMAD FIRDAUS", status: "LULUS" },
+            "0108798513": { nama: "MUHAMMAD ARDIANSAH", status: "LULUS" },
+            "0092857161": { nama: "MUHAMMAD MARVEL PUTRA R", status: "LULUS" },
+            "3112845406": { nama: "MUHAMMAD ZACKY FIRMANSYAH", status: "LULUS" },
+            "0091467257": { nama: "NASSEM HANOCH BENZEMA", status: "LULUS" },
+            "0081107095": { nama: "NUR AGUNG", status: "LULUS" },
+            "0105784575": { nama: "S I L V E A", status: "LULUS" },
+            "0101361854": { nama: "SULIS YUNIARSIH", status: "LULUS" },
+            "0109328440": { nama: "UBHAI DULLAH NURUL HUDA", status: "LULUS" }
+        };
+
+        function prosesLogin() {
+            if (!aksesTerbuka) {
+                alert("Maaf, akses masuk belum dibuka! Silakan tunggu hingga pukul 10.30 WIB.");
+                return;
+            }
+
+            const inputNama = document.getElementById('studentName').value.trim().toUpperCase();
+            const inputNisn = document.getElementById('studentNisn').value.trim();
+            
+            const resultDiv = document.getElementById('result');
+            const resNama = document.getElementById('resNama');
+            const resNomor = document.getElementById('resNomor');
+            const resStatus = document.getElementById('resStatus');
+            const resFoto = document.getElementById('resFoto');
+            const btnDownloadPdf = document.getElementById('btnDownloadPdf');
+
+            if (inputNama === "" || inputNisn === "") {
+                alert("Mohon isi KEDUA kolom (Nama dan NISN) terlebih dahulu!");
+                return;
+            }
+
+            const dataSiswa = databaseSiswa[inputNisn];
+
+            if (dataSiswa && dataSiswa.nama.toUpperCase() === inputNama) {
+                resNama.innerText = dataSiswa.nama;
+                resNomor.innerText = inputNisn;
+                resStatus.innerText = dataSiswa.status;
+                
+                // Memanggil file pasfoto siswa
+                resFoto.src = inputNisn + ".jpg"; 
+                
+                // Menghubungkan secara otomatis ke berkas berkas PDF asli bertanda tangan (contoh: 0105827314.pdf)
+                btnDownloadPdf.href = inputNisn + ".pdf";
+                
+                resultDiv.style.style.display = "block";
+                resultDiv.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                resultDiv.style.display = "none";
+                alert("Kombinasi Nama dan NISN tidak terdaftar. Periksa kembali pengetikan Nama Lengkap dan angka NISN Anda!");
+            }
+        }
+    </script>
+</body>
+</html>
